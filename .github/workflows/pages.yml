@@ -30,6 +30,12 @@ jobs:
         run: node --check game.js
       - name: Run smoke tests
         run: node tests/smoke-test.mjs
+      - name: Install Chromium for browser tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser tests
+        run: node tests/browser-test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
