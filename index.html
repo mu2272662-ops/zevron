@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#070b13">
+  <meta name="description" content="ZEVRON: Shadow Protocol — a hardcore sci-fi survival campaign.">
+  <title>ZEVRON: Shadow Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="ZEVRON home">Z<span>EV</span>RON</a><div class="top-meta"><span class="live-dot"></span> SHADOW PROTOCOL <span class="difficulty">HARDCORE</span></div><button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♪</button></header>
+    <section id="game-stage" aria-label="Game area">
+      <canvas id="game" aria-label="ZEVRON game canvas"></canvas>
+      <div id="hud" class="hud hidden">
+        <div class="hud-left"><div class="hud-label">ZERO-7 <span id="chapter-label">// CHAPTER 01</span></div><div class="bar-row"><span>HP</span><div class="bar"><i id="health-fill"></i></div><b id="health-text">100</b></div><div class="bar-row"><span>XP</span><div class="bar xp"><i id="xp-fill"></i></div><b id="level-text">LV 1</b></div></div>
+        <div class="hud-center"><div id="mission-name">DARK CITY</div><small id="mission-objective">ELIMINATE HOSTILES</small></div>
+        <div class="hud-right"><div class="stat"><small>ELIMINATIONS</small><b id="kill-count">000</b></div><div class="stat"><small>TIME</small><b id="time-count">00:00</b></div></div>
+      </div>
+      <div id="boss-hud" class="boss-hud hidden"><div><span id="boss-name">WARDEN</span><span>BOSS</span></div><div class="boss-bar"><i id="boss-fill"></i></div></div>
+      <div id="overlay" class="overlay"><div class="scanline"></div><div class="menu-card"><div class="eyebrow">YEAR 2189 <span>•</span> EARTH SECTOR 09</div><div class="logo">ZEVRON</div><div class="subtitle">SHADOW <b>PROTOCOL</b></div><div class="menu-rule"></div><p id="menu-copy">THE PLANET WENT SILENT. THE MACHINES DID NOT.</p><div id="story-copy" class="story-copy">You are ZERO-7. Wake sequence complete. NEXUS controls the city. Find the signal, survive the night, and uncover who rewrote the machine.</div><button id="start-btn" class="primary-btn">INITIALIZE MISSION <span>↗</span></button><button id="endless-btn" class="text-btn">ENTER ENDLESS SURVIVAL</button><div class="controls-hint">WASD / ARROWS TO MOVE <span>•</span> AUTO-FIRE <span>•</span> MOBILE TOUCH READY</div></div></div>
+      <div id="upgrade-panel" class="overlay hidden"><div class="upgrade-card"><div class="eyebrow">COMBAT DATA ACQUIRED</div><h2>SYSTEM <span>UPGRADE</span></h2><p>Choose one protocol. No second chances.</p><div id="upgrade-options" class="upgrade-options"></div></div></div>
+      <div id="touch-controls" class="touch-controls hidden"><div id="joystick" class="joystick"><div id="stick-knob"></div></div><div class="touch-hint">MOVE</div></div>
+      <div id="toast" class="toast"></div>
+    </section>
+    <footer class="footer"><span>© ZEVRON INDUSTRIES</span><span>NO RESPAWNS <i>◆</i> NO MERCY</span><span id="footer-state">AWAITING OPERATOR</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
