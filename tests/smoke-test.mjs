@@ -17,6 +17,10 @@ for (const feature of ['DARK CITY', 'ROBOT FACTORY', 'UNDERGROUND LAB', 'NUCLEAR
 }
 assert.ok(js.includes('function gameOver()'), 'Hardcore game-over flow is missing');
 assert.ok(js.includes('function pauseForUpgrade()'), 'Level-up upgrade flow is missing');
+assert.ok(js.includes("chapters.slice(0,state.chapter+1).reduce((total,chapter)=>total+chapter.goal,0)"), 'Campaign boss thresholds must accumulate chapter goals');
+assert.ok(js.includes('pickups.push({x:e.x,y:e.y,value:22'), 'Enemies must drop collectible XP');
+assert.ok(js.includes('if(state.shield>0){state.shield--'), 'Shield upgrade must block damage');
+assert.ok(js.includes('state.nextBossAt=60'), 'New runs must reset the endless boss timer');
 assert.ok(workflow.includes('actions/deploy-pages'), 'Pages deploy action is missing');
 
 console.log('ZEVRON smoke tests passed.');
