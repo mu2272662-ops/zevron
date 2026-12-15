@@ -37,6 +37,9 @@ try {
   await desktop.keyboard.up('d');
   await desktop.waitForTimeout(25000);
   assert.ok(await desktop.locator('#menu-copy').textContent().then(t => t.includes('SIGNAL LOST')), 'Hardcore run did not reach game-over state');
+  await desktop.locator('#endless-btn').click();
+  await desktop.locator('#hud').waitFor({ state: 'visible' });
+  assert.ok((await desktop.locator('#chapter-label').textContent()).includes('ENDLESS'), 'Endless mode did not start');
   assert.ok(errors.length === 0, 'Desktop runtime errors: ' + errors.join(' | '));
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -45,7 +48,6 @@ try {
   await mobile.locator('#start-btn').click();
   await mobile.locator('#touch-controls').waitFor({ state: 'visible' });
   assert.ok(await mobile.locator('#joystick').isVisible(), 'Mobile joystick is not visible');
-  await mobile.locator('#endless-btn').evaluate(() => document.querySelector('#endless-btn').click()).catch(() => {});
   assert.ok(errors.length === 0, 'Mobile runtime errors: ' + errors.join(' | '));
   console.log('ZEVRON browser tests passed: desktop start/movement/game-over and mobile touch UI.');
 } finally {
